@@ -12,7 +12,8 @@ struct RoomView: View {
 
     let room: Room
     @Binding var devices: [Device]
-
+    let typeFilter: DeviceType?
+    
     var body: some View {
         VStack (alignment: .leading, spacing: 16) {
             
@@ -29,7 +30,8 @@ struct RoomView: View {
             }
             
             ForEach($devices) { $device in
-                if device.room == room {
+                if device.room == room &&
+                    (typeFilter == nil || device.type == typeFilter) {
                     DeviceView(device: $device)
                 }
             } //Ici j'ai utilisé ForEach pour la repetition de la vue pour chaque element ce qui nous permet d'eviter les listes imbriqués
@@ -39,5 +41,5 @@ struct RoomView: View {
 }
 
 #Preview {
-    RoomView(room: .kitchen,devices:.constant(Injector.deviceRepository.devices))
+    RoomView(room: .kitchen,devices:.constant(Injector.deviceRepository.devices), typeFilter: nil)
 }
