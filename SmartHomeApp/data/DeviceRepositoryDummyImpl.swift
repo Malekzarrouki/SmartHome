@@ -7,9 +7,10 @@
 
 
 import Foundation
+import Combine
 class DeviceRepositoryDummyImpl: DeviceRepository {
 
-    private(set) var devices = [
+        @Published var devices = [
         
         // La cuisine
         Device(id: 0, room: .kitchen, type: .lamp, number: 1,

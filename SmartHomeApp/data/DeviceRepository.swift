@@ -6,8 +6,9 @@
 //
 
 import Foundation
+import Combine
 
-protocol DeviceRepository {
+protocol DeviceRepository: ObservableObject {
     var devices: [Device] { get }
 }
 
