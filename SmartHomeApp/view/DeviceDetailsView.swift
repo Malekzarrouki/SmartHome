@@ -16,9 +16,17 @@ struct DeviceDetailsView: View {
         VStack(alignment: .leading, spacing: 16) {
 
             switch device.type {
+
             case .lamp:
-                Text("Lamp")
-                    .font(.headline)
+                Section(header: Text("Brightness").font(.headline)) {
+
+                    Text("Level: \(device.setting)%")
+
+                   
+                    // Slider permet de regler la luminosite
+                    Slider(value: $device.setting, in: 0...100)
+                        .disabled(device.isOutOfOrder)
+                }
 
                 Section(header: Text("Power (lumens)").font(.headline)) {
                     TextField(
@@ -30,14 +38,22 @@ struct DeviceDetailsView: View {
                 }
 
             case .shutter:
-                Text("Shutter")
-                    .font(.headline)
+                Section(header: Text("Opening").font(.headline)) {
 
-                Text("Opening: \(device.setting)%")
+                    Text("Opening: \(device.setting)%")
+
+                    Slider(value: $device.setting, in: 0...100)
+                        .disabled(device.isOutOfOrder)
+                }
 
             case .heating:
-                Text("Heating")
-                    .font(.headline)
+                Section(header: Text("Temperature").font(.headline)) {
+
+                    Text("Temperature: \(device.setting) °C")
+
+                    Slider(value: $device.setting, in: 0...25)
+                        .disabled(device.isOutOfOrder)
+                }
 
                 Section(header: Text("Power (Watts)").font(.headline)) {
                     TextField(
@@ -47,6 +63,10 @@ struct DeviceDetailsView: View {
                     )
                     .keyboardType(.decimalPad)
                 }
+            }
+
+            Toggle(isOn: $device.isOutOfOrder) {
+                Text("Out of order")
             }
         }
         .frame(maxHeight: .infinity, alignment: .top)
