@@ -14,25 +14,28 @@ struct RoomView: View {
     let repository = Injector.deviceRepository
 
     var body: some View {
-        VStack {
-
+        VStack (alignment: .leading, spacing: 16) {
+            
             switch room {
             case .kitchen:
-                Text("Kitchen")
-            case .livingRoom:
-                Text("Living room")
+                Text("Kitchen").font(.headline)
+                
+            case.livingRoom:
+                Text("Living room").font(.headline)
             case .bathroom:
-                Text("Bathroom")
+                Text("Bathroom").font(.headline)
             case .bedroom:
-                Text("Bedroom")
+                Text("Bedroom").font(.headline)
             }
-
-            List(repository.devices) { device in
+            
+            ForEach(repository.devices) { device in
                 if device.room == room {
                     DeviceView(device: device)
                 }
             }
+            //Ici j'ai utilisé ForEach pour la repetition de la vue pour chaque element ce qui nous permet d'eviter les listes imbriqués
         }
+        .padding()
     }
 }
 
