@@ -1,0 +1,69 @@
+//
+//  DeviceView.swift
+//  SmartHomeApp
+//
+//  Created by Malek  Zarrouki on 23/11/2026.
+//
+
+
+import SwiftUI
+
+struct DeviceView: View {
+
+    let device: Device
+
+    var body: some View {
+        HStack(spacing: 16) {
+
+            switch device.type {
+            case .lamp:
+                Image("lightbulb_2")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 32, height: 32)
+
+            case .shutter:
+                Image("blinds")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 32, height: 32)
+
+            case .heating:
+                Image("nest_true_radiant")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 32, height: 32)
+            }
+// Ici j'ai utilisé resizable() et scaledToFit() pour reduire les images
+            VStack(alignment: .leading) {
+                switch device.type {
+                case .lamp:
+                    Text("Lamp")
+                case .shutter:
+                    Text("Shutter")
+                case .heating:
+                    Text("Heating")
+                }
+
+                if let number = device.number {
+                    Text("N° \(number)")
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            if device.isOutOfOrder {
+                Text("Out of order")
+                    .foregroundStyle(.red)
+            } else if device.isOn {
+                Text("On")
+            } else {
+                Text("Off")
+            }
+        }
+        .padding()
+    }
+}
+
+#Preview {
+    DeviceView(device: Injector.deviceRepository.devices[0])
+}
