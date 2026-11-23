@@ -11,7 +11,7 @@ import SwiftUI
 struct RoomView: View {
 
     let room: Room
-    let repository = Injector.deviceRepository
+    @Binding var devices: [Device]
 
     var body: some View {
         VStack (alignment: .leading, spacing: 16) {
@@ -28,17 +28,16 @@ struct RoomView: View {
                 Text("Bedroom").font(.headline)
             }
             
-            ForEach(repository.devices) { device in
+            ForEach($devices) { $device in
                 if device.room == room {
-                    DeviceView(device: device)
+                    DeviceView(device: $device)
                 }
-            }
-            //Ici j'ai utilisé ForEach pour la repetition de la vue pour chaque element ce qui nous permet d'eviter les listes imbriqués
+            } //Ici j'ai utilisé ForEach pour la repetition de la vue pour chaque element ce qui nous permet d'eviter les listes imbriqués
         }
         .padding()
     }
 }
 
 #Preview {
-    RoomView(room: .livingRoom)
+    RoomView(room: .kitchen,devices:.constant(Injector.deviceRepository.devices))
 }
