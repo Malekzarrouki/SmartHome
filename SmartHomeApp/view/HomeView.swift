@@ -52,6 +52,7 @@ struct HomeView: View {
                     Text("Shutters").tag("Shutters")
                     Text("Heatings").tag("Heatings")
                 }
+                .navigationTitle("Smart Home")
                 .pickerStyle(.menu)
 
                 if selectedRoom == nil || selectedRoom == .kitchen {

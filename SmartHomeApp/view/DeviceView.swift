@@ -69,6 +69,13 @@ struct DeviceView: View {
         }
         .buttonStyle(.bordered)
         .disabled(device.isOutOfOrder)
+        
+        NavigationLink(
+            destination: DeviceDetailsView(device: $device)
+        ) {
+            Text("Details")
+        }
+
     }.padding()
     }
 }
