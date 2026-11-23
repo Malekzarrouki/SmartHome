@@ -9,6 +9,5 @@
 import Foundation
 
 class Injector {
-    static let deviceRepository: DeviceRepository =
-        DeviceRepositoryDummyImpl()
+    static let deviceRepository = DeviceRepositoryDummyImpl()
 }
